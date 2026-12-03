@@ -28,7 +28,7 @@ def _decrement_queue_length(redis: Redis, priority: str) -> int:
     Returns:
         int -- the counter's new value.
     """
-    new_length = cast(int, redis.hincrby(Config.REDIS_QUEUE_LENGTH_KEY, priority, -1))
+    new_length = redis.hincrby(Config.REDIS_QUEUE_LENGTH_KEY, priority, -1)
     if new_length < 0:
         redis.hset(Config.REDIS_QUEUE_LENGTH_KEY, priority, 0)  # type: ignore
         return 0
